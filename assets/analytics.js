@@ -114,8 +114,7 @@
     aviso.setAttribute('aria-live', 'polite');
     aviso.setAttribute('aria-label', 'Aviso de cookies');
     aviso.innerHTML =
-      '<p>Este sitio utiliza cookies para medir las visitas y mejorar tu experiencia de navegación. ' +
-      'Podés aceptarlas o rechazarlas.</p>' +
+      '<p>Este sitio utiliza cookies para medir las visitas y mejorar tu experiencia de navegación.</p>' +
       '<div class="mrs-ck-btns"><button type="button" class="no">Rechazar</button>' +
       '<button type="button" class="si">Aceptar</button></div>';
     aviso.querySelector('.si').addEventListener('click', function () {
