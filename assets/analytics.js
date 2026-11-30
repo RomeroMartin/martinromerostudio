@@ -75,20 +75,20 @@
 
   // --- Aviso de cookies
   var CSS =
-    '.mrs-ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;max-width:420px;' +
-    'background:#12161c;color:#eceff3;border:1px solid #222a35;border-radius:12px;padding:1rem 1.1rem;' +
-    'box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:Archivo,system-ui,sans-serif;font-size:.82rem;line-height:1.5;' +
-    'opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease;}' +
-    '.mrs-ck.on{opacity:1;transform:none;}' +
-    '.mrs-ck p{margin:0 0 .8rem;color:#c3cad3;}' +
-    '.mrs-ck strong{color:#fff;font-weight:600;}' +
-    '.mrs-ck-btns{display:flex;gap:.5rem;justify-content:flex-end;}' +
-    '.mrs-ck button{font:inherit;font-weight:600;font-size:.8rem;border-radius:7px;padding:.55rem 1rem;cursor:pointer;transition:all .2s;}' +
+    '.mrs-ck{position:fixed;left:0;right:0;bottom:0;z-index:1000;background:#12161c;color:#c3cad3;' +
+    'border-top:1px solid #222a35;padding:1rem 16px;box-shadow:0 -6px 24px rgba(0,0,0,.25);' +
+    'font-family:Archivo,system-ui,sans-serif;font-size:.82rem;line-height:1.5;' +
+    'display:flex;flex-direction:column;gap:.75rem;' +
+    'transform:translateY(100%);transition:transform .35s ease;}' +
+    '.mrs-ck.on{transform:none;}' +
+    '.mrs-ck p{margin:0;}' +
+    '.mrs-ck-btns{display:flex;gap:.5rem;justify-content:flex-end;flex-shrink:0;}' +
+    '.mrs-ck button{font:inherit;font-weight:600;font-size:.8rem;border-radius:7px;padding:.55rem 1.2rem;cursor:pointer;transition:all .2s;}' +
     '.mrs-ck .no{background:transparent;color:#8b95a2;border:1px solid #2c3542;}' +
     '.mrs-ck .no:hover{color:#fff;border-color:#8b95a2;}' +
     '.mrs-ck .si{background:#3d6bc4;color:#fff;border:1px solid #3d6bc4;}' +
     '.mrs-ck .si:hover{background:#4f7fd6;}' +
-    '@media (min-width:640px){.mrs-ck{left:24px;right:auto;bottom:24px;}}';
+    '@media (min-width:720px){.mrs-ck{flex-direction:row;align-items:center;justify-content:center;gap:2rem;padding:1rem 2rem;}}';
 
   var aviso = null;
 
@@ -114,8 +114,8 @@
     aviso.setAttribute('aria-live', 'polite');
     aviso.setAttribute('aria-label', 'Aviso de cookies');
     aviso.innerHTML =
-      '<p><strong>¿Me dejás medir las visitas?</strong> Uso Google Analytics para saber cómo se usa el sitio ' +
-      'y mejorarlo. No guardo datos personales.</p>' +
+      '<p>Este sitio utiliza cookies para medir las visitas y mejorar tu experiencia de navegación. ' +
+      'Podés aceptarlas o rechazarlas.</p>' +
       '<div class="mrs-ck-btns"><button type="button" class="no">Rechazar</button>' +
       '<button type="button" class="si">Aceptar</button></div>';
     aviso.querySelector('.si').addEventListener('click', function () {
