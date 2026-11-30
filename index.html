@@ -46,7 +46,7 @@
     "addressRegion": "Buenos Aires",
     "addressCountry": "AR"
   },
-  "sameAs": ["https://www.linkedin.com/in/martinromerostudio"],
+  "sameAs": ["https://www.linkedin.com/in/martinromerostudio", "https://www.instagram.com/romer_90"],
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "5",
@@ -527,6 +527,13 @@ Creo sitios web y landing pages para negocios locales y profesionales independie
 <p>contacto&#64;martinromerostudio.com.ar</p>
 </div>
 </a>
+<a href="https://www.instagram.com/romer_90" target="_blank" rel="noopener" class="canal">
+<div class="canal-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+<div class="canal-texto">
+<h4>Instagram</h4>
+<p>Proyectos, procesos y detrás de escena</p>
+</div>
+</a>
 </div>
 </div>
 <div class="contacto-form reveal">
@@ -582,6 +589,9 @@ Creo sitios web y landing pages para negocios locales y profesionales independie
 <li><a href="planes.html">Planes</a></li>
 <li><a href="#contacto">Contacto</a></li>
 <li><a href="https://wa.me/5492214358401" target="_blank" rel="noopener">WhatsApp</a></li>
+<li><a href="https://www.instagram.com/romer_90" target="_blank" rel="noopener">Instagram</a></li>
+<li><a href="https://www.linkedin.com/in/martinromerostudio" target="_blank" rel="noopener">LinkedIn</a></li>
+<li><a href="#" data-cookies>Cookies</a></li>
 </ul>
 <p class="footer-copy">© 2026 Martin Romero Studio · martinromerostudio.com.ar</p>
 </footer>
@@ -614,7 +624,7 @@ btn.textContent = 'Enviando...';
 btn.disabled = true;
 try {
 const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
-if (response.ok) { form.style.display = 'none'; confirmacion.classList.add('visible'); }
+if (response.ok) { form.style.display = 'none'; confirmacion.classList.add('visible'); if (window.mrsTrack) mrsTrack('generate_lead', { metodo: 'formulario_contacto' }); }
 else { btn.textContent = 'Error al enviar. Intentá de nuevo.'; btn.disabled = false; }
 } catch (err) { btn.textContent = 'Error al enviar. Intentá de nuevo.'; btn.disabled = false; }
 });
@@ -668,5 +678,6 @@ link.addEventListener('click', () => { if (window.innerWidth <= 680) closeMobile
     } catch (e) { /* sin sesión: queda "Iniciar sesión" */ }
   })();
 </script>
+<script src="assets/analytics.js" defer></script>
 </body>
 </html>
