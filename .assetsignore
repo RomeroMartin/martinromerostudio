@@ -1,0 +1,13 @@
+# Lo que Cloudflare NO debe publicar en el sitio (solo sirve para trabajar en el proyecto).
+# Formato igual al de .gitignore.
+.assetsignore
+wrangler.jsonc
+README.md
+src
+scripts
+docs
+supabase
+.github
+.git
+.gitignore
+node_modules

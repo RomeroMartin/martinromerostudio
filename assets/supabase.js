@@ -4,7 +4,7 @@
 //  Lo que protege los datos es el RLS (reglas en la base) + tu login.
 //  NUNCA pongas acá la "secret key".
 // ─────────────────────────────────────────────────────────────
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/+esm';
 
 export const SUPABASE_URL = 'https://tbfznbtcaqnegklmofaa.supabase.co';
 export const SUPABASE_KEY = 'sb_publishable_daP8PS1NeVbSWlFyIkMA0Q_Niscvdvo';
@@ -20,7 +20,8 @@ export async function perfilActual() {
     .select('*')
     .eq('id', user.id)
     .single();
-  return data ? { ...data, authEmail: user.email } : null;
+  // Las cuentas que crea el estudio nacen con una clave temporal: deben cambiarla al primer ingreso
+  return data ? { ...data, authEmail: user.email, debeCambiarClave: !!(user.user_metadata && user.user_metadata.debe_cambiar_clave) } : null;
 }
 
 // true solo si hay sesión y el perfil tiene rol admin

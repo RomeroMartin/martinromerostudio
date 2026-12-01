@@ -1,0 +1,24 @@
+name: Verificar sitio
+
+# Revisa que las paginas generadas (index, planes, presupuesto) esten al dia con
+# src/ y assets/precios.json. Si te olvidaste de correr "node scripts/construir.mjs",
+# este chequeo falla y te avisa antes de publicar un precio desactualizado.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Paginas al dia con precios.json
+        run: node scripts/construir.mjs --check

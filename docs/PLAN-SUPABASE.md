@@ -9,8 +9,19 @@ Documento de trabajo para conectar el sitio (estático, en GitHub Pages) con
 - Que Martín pueda **crear cuentas de clientes desde el panel** (sin entrar a Supabase).
 - (Fase 2) Que cada cliente entre a un portal y vea **solo lo suyo**: qué contrató y su saldo.
 
-> **Estado:** planificación. Todavía no se escribió código de la app.
-> Este `.md` es el mapa de ruta.
+> **Estado actual (diciembre 2026):** Fase 1 y Fase 2 están implementadas y en uso
+> (panel, presupuestos numerados, portal de clientes, soporte de WebApps y heartbeat).
+> Este documento queda como **historia y explicación del diseño**; algunas secciones
+> (como la lista de pasos T1–T7) ya se completaron.
+>
+> **La fuente de verdad del esquema y la seguridad ahora es el código:**
+> - `supabase/migrations/001_esquema_y_seguridad.sql` → tablas y reglas RLS.
+> - `supabase/migrations/002_heartbeat.sql` → heartbeat contra la pausa por inactividad.
+> - `supabase/verificar-seguridad.sql` → consultas para comprobar que todo siga cerrado.
+> - `supabase/functions/crear-cliente/index.ts` → crea clientes con contraseña temporal
+>   (mínimo 8 caracteres); el portal obliga a cambiarla en el primer ingreso.
+>
+> Si algo de abajo contradice a esos archivos, **valen los archivos**.
 
 ---
 
@@ -153,7 +164,7 @@ servidor. Es un poquito más de trabajo de setup, pero queda prolijo y seguro.
 > Este es el script que vas a pegar en *SQL Editor*. Lo dejo acá para que quede
 > versionado; puede ajustarse antes de correrlo.
 
-### 6.1 Tablas
+### 6.1 Tablas (copia histórica: la versión vigente está en `supabase/migrations/`)
 
 ```sql
 -- Perfiles: una fila por usuario (extiende auth.users)

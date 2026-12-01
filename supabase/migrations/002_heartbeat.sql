@@ -1,5 +1,5 @@
 -- Heartbeat para evitar la pausa por inactividad (plan Free de Supabase).
--- Ejecutar UNA vez en Supabase -> SQL Editor.
+-- Ejecutar UNA vez en Supabase -> SQL Editor (migración 002, después de 001_esquema_y_seguridad.sql).
 --
 -- Crea una tabla de una sola fila y una funcion que actualiza su fecha.
 -- El workflow .github/workflows/supabase-heartbeat.yml llama a la funcion

@@ -122,6 +122,27 @@
   </div>
 </div>
 
+<!-- ══════════ CAMBIO DE CONTRASEÑA (primer ingreso) ══════════ -->
+<div id="cambio-clave" class="login-wrap hidden">
+  <div class="login-card">
+    <div class="login-head">
+      <div class="isologo">
+        <svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#3d6bc4"/><rect x="7" y="8" width="16" height="3" fill="#fff"/><rect x="7" y="8" width="3.5" height="14" fill="#fff"/></svg>
+        <span class="isologo-text"><span class="isologo-name">Martin Romero</span><span class="isologo-sub">studio</span></span>
+      </div>
+      <h1>Elegí tu contraseña</h1>
+      <p>Para cuidar tu cuenta, reemplazá la contraseña temporal por una propia (mínimo 8 caracteres).</p>
+    </div>
+    <form class="login-body" id="form-clave">
+      <div><label class="label" for="clave-nueva">Contraseña nueva</label><input type="password" id="clave-nueva" autocomplete="new-password" minlength="8" required></div>
+      <div><label class="label" for="clave-repetir">Repetila</label><input type="password" id="clave-repetir" autocomplete="new-password" minlength="8" required></div>
+      <div class="msg err" id="clave-msg" role="alert"></div>
+      <button class="btn btn-primary" type="submit" id="clave-btn">Guardar contraseña</button>
+      <button class="btn" type="button" id="clave-salir">Salir</button>
+    </form>
+  </div>
+</div>
+
 <!-- ══════════ APP ══════════ -->
 <div id="app" class="hidden">
   <div class="topbar">
@@ -182,6 +203,7 @@
     const perfil = await perfilActual();
     if (!perfil) return mostrarLogin();
     if (perfil.rol === 'admin') { location.replace('panel.html'); return; }
+    if (perfil.debeCambiarClave) return pedirNuevaClave(perfil);
     mostrarApp(perfil);
   }
 
@@ -189,6 +211,29 @@
     $('app').classList.add('hidden');
     $('login').classList.remove('hidden');
     if (error) showMsg($('login-msg'), error);
+  }
+
+  // ── Primer ingreso: obligar a cambiar la contraseña temporal ──
+  function pedirNuevaClave(perfil) {
+    $('app').classList.add('hidden');
+    $('login').classList.add('hidden');
+    $('cambio-clave').classList.remove('hidden');
+    $('form-clave').onsubmit = async (e) => {
+      e.preventDefault();
+      $('clave-msg').classList.remove('show');
+      const nueva = $('clave-nueva').value;
+      if (nueva.length < 8) return showMsg($('clave-msg'), 'Usá al menos 8 caracteres.');
+      if (nueva !== $('clave-repetir').value) return showMsg($('clave-msg'), 'Las dos contraseñas no coinciden.');
+      $('clave-btn').disabled = true;
+      $('clave-btn').textContent = 'Guardando…';
+      const { error } = await db.auth.updateUser({ password: nueva, data: { debe_cambiar_clave: false } });
+      $('clave-btn').disabled = false;
+      $('clave-btn').textContent = 'Guardar contraseña';
+      if (error) return showMsg($('clave-msg'), error.message || 'No se pudo cambiar la contraseña. Probá de nuevo.');
+      $('cambio-clave').classList.add('hidden');
+      mostrarApp(perfil);
+    };
+    $('clave-salir').onclick = async () => { await db.auth.signOut(); location.reload(); };
   }
 
   async function mostrarApp(perfil) {
