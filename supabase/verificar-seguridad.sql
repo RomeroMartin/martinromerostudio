@@ -40,17 +40,12 @@ where pronamespace = 'public'::regnamespace and proname in ('es_admin','heartbea
 --    CORRECTO: solo vos (1 fila, o las que vos sepas). Si aparece alguien que no reconocés, avisá.
 select id, email, rol from public.profiles where rol = 'admin';
 
+-- 6) ¿es_admin() tiene fijado el search_path?  (ver control 4)
+--    Si en el control 4 la columna "config" salió vacía (NULL), corré esta línea una vez:
+--
+--      alter function public.es_admin() set search_path = public;
+
 -- ───────────────────────────────────────────────────────────────────
 --  PRUEBA DESDE AFUERA (como visitante anónimo, sin iniciar sesión)
---  Abrí una ventana de incógnito, F12 → Consola, y pegá esto en la página
---  de tu sitio (por ejemplo https://martinromerostudio.com.ar/panel.html):
---
---    const { db } = await import('./assets/supabase.js');
---    for (const t of ['profiles','documentos','pagos','heartbeat']) {
---      const r = await db.from(t).select('*').limit(3);
---      console.log(t, 'filas visibles:', r.data?.length, r.error?.message || '');
---    }
---
---  CORRECTO: las 4 dicen "filas visibles: 0".
---  Si alguna muestra filas, hay una regla abierta: avisame y la cerramos.
+--  Está en supabase/prueba-visitante.js (código de consola, con instrucciones).
 -- ───────────────────────────────────────────────────────────────────
