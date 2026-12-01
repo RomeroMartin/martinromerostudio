@@ -34,6 +34,10 @@ body::after{content:'';position:absolute;inset:0;background:linear-gradient(to b
 .orn-line{width:20px;height:1px;background:var(--accent-light);}
 .orn-dot{width:4px;height:4px;border-radius:50%;background:var(--accent-light);}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+.otros{display:flex;flex-wrap:wrap;justify-content:center;gap:0.6rem;margin-top:1.25rem;}
+.otros a{border:1px solid #2f3844;color:#eceff3;text-decoration:none;padding:0.7rem 1.1rem;border-radius:8px;font-size:0.82rem;font-weight:500;transition:border-color 0.2s,color 0.2s;}
+.otros a:hover{border-color:#7fb2e8;color:#7fb2e8;}
+.copy{position:relative;z-index:1;margin-top:2.5rem;text-align:center;font-family:'Spline Sans Mono',monospace;font-size:0.68rem;color:#8b95a2;}
 </style>
 </head>
 <body>
@@ -45,9 +49,15 @@ body::after{content:'';position:absolute;inset:0;background:linear-gradient(to b
 <div class="code">404</div>
 <div class="ornament"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line"></div></div>
 <h1 class="titulo">Esta página <span class="hl">no existe</span></h1>
-<p class="subtitulo">Puede que el enlace esté roto o que la página se haya movido. Volvé al inicio y seguimos.</p>
+<p class="subtitulo">Puede que el enlace esté roto o que la página se haya movido. Elegí por dónde seguimos:</p>
 <a href="/" class="btn">Volver al inicio →</a>
+<nav class="otros" aria-label="Otras páginas">
+<a href="/planes.html">Ver planes y precios</a>
+<a href="/#preguntas">Preguntas frecuentes</a>
+<a href="https://wa.me/5492214358401?text=Hola%20Martin%2C%20quiero%20pedir%20una%20propuesta" target="_blank" rel="noopener">Escribime por WhatsApp</a>
+</nav>
 </div>
+<p class="copy">© 2026 Martin Romero Studio · martinromerostudio.com.ar</p>
 <script src="/assets/analytics.js" defer></script>
 </body>
 </html>
