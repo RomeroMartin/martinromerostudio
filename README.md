@@ -3,7 +3,7 @@
 Sitio web de [martinromerostudio.com.ar](https://martinromerostudio.com.ar): landing, planes y precios,
 página de links para Instagram, y un panel privado para presupuestos y clientes.
 
-Es un sitio 100 % estático (HTML + CSS + JavaScript), publicado con **GitHub Pages**. El único "backend"
+Es un sitio 100 % estático (HTML + CSS + JavaScript), publicado con **Cloudflare Workers** (configuración en `wrangler.jsonc`; lo que no debe ser público —`src/`, `scripts/`, `docs/`, `supabase/`— está listado en `.assetsignore`). El único "backend"
 es **Supabase** (login, base de datos y una función para crear clientes) y **Formspree** (formulario de contacto).
 
 ## Estructura
@@ -20,6 +20,7 @@ es **Supabase** (login, base de datos y una función para crear clientes) y **Fo
 | `assets/*.js` | Menú (`nav.js`), nav de sesión (`nav-sesion.js`), analítica con cookies (`analytics.js`), conexión a Supabase (`supabase.js`). |
 | `supabase/` | Esquema de la base (`migrations/`), función `crear-cliente` y SQL para verificar la seguridad. |
 | `docs/` | Guías: cambio de precios y plan de Supabase. |
+| `wrangler.jsonc`, `.assetsignore` | Configuración de Cloudflare: qué carpeta se publica y qué se excluye. |
 | `.github/workflows/` | Heartbeat diario a Supabase y verificación de que las páginas estén al día. |
 
 ## Cómo editar

@@ -1,0 +1,10 @@
+{
+  // Configuración de Cloudflare Workers para publicar el sitio (todo son archivos estáticos).
+  // El nombre debe ser igual al del Worker en el panel de Cloudflare.
+  "name": "martinromerostudio",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    // Se publica la carpeta del proyecto; lo que NO debe ser público está en .assetsignore
+    "directory": "."
+  }
+}
