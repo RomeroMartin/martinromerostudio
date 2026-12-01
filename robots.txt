@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /gracias.html
+
+# Las páginas privadas (panel, portal, presupuesto, gracias) llevan "noindex" en su código.
+# No se bloquean acá a propósito: si se bloquean, Google no puede leer el "noindex".
 
 Sitemap: https://martinromerostudio.com.ar/sitemap.xml

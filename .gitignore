@@ -1,0 +1,19 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+
+# Dependencias y temporales (por si algun dia se agregan herramientas)
+node_modules/
+*.log
+response.json
+
+# Secretos: NUNCA subir
+.env
+.env.*
+*.pem
+supabase/.temp/
+supabase/.branches/

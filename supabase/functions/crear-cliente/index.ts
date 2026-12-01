@@ -43,8 +43,8 @@ Deno.serve(async (req) => {
 
   const email = (body.email ?? '').trim().toLowerCase();
   const password = body.password ?? '';
-  if (!email || password.length < 6)
-    return json({ error: 'Email y contraseña (mín. 6) son obligatorios' }, 400);
+  if (!email || password.length < 8)
+    return json({ error: 'Email y contraseña (mín. 8 caracteres) son obligatorios' }, 400);
 
   // 3) Crear la cuenta con la clave secreta (admin)
   const admin = createClient(SUPABASE_URL, SERVICE_KEY, {
@@ -55,6 +55,8 @@ Deno.serve(async (req) => {
     email,
     password,
     email_confirm: true, // queda confirmado, sin mail de verificación
+    // Marca la clave como temporal: el portal obliga al cliente a cambiarla al primer ingreso
+    user_metadata: { debe_cambiar_clave: true },
   });
   if (crearErr || !creado.user) {
     const msg = crearErr?.message?.includes('already') ? 'Ya existe un usuario con ese email' : (crearErr?.message ?? 'No se pudo crear');

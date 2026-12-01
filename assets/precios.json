@@ -1,0 +1,18 @@
+{
+  "_ayuda": "ÚNICO lugar donde se cambian los precios. Editá solo los números (sin puntos) y después corré: node scripts/construir.mjs",
+  "precios": {
+    "presencia":     179000,
+    "negocio":       339000,
+    "catalogo":      549000,
+    "webapp":        599000,
+    "dominio":        22000,
+    "bilingue":       85000,
+    "seccion":        35000,
+    "express":        75000,
+    "google":         65000,
+    "modulo":         45000,
+    "mantenimiento":  18000,
+    "partner":        38000,
+    "soporte":        44000
+  }
+}

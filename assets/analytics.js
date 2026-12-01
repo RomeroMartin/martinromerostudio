@@ -4,6 +4,7 @@
  * Cómo funciona:
  * 1. La primera vez que alguien entra, aparece un aviso chico abajo con "Aceptar" y "Rechazar".
  * 2. Google Analytics SOLO se carga si la persona acepta. Si rechaza, no se carga nada.
+ *    Se usa Consent Mode v2: por defecto todo está denegado y se habilita solo al aceptar.
  * 3. La elección se guarda en el navegador (localStorage), así el aviso no vuelve a aparecer.
  * 4. Cualquier link con data-cookies (ej. "Cookies" en el footer) vuelve a abrir el aviso.
  * 5. Se miden solos los clics en WhatsApp, Instagram, LinkedIn, email y botones de planes.
@@ -26,12 +27,25 @@
     try { localStorage.setItem(STORAGE_KEY, valor); } catch (e) { /* sin almacenamiento */ }
   }
 
+  // --- Consent Mode v2: antes de cualquier otra cosa, todo queda DENEGADO por defecto.
+  //     (Esto no carga nada ni guarda cookies: solo le dice a Google "todavía no hay permiso".)
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  });
+
   // --- Cargar Google Analytics (solo después de aceptar)
   function cargarGA() {
-    if (gaCargado) return;
+    if (gaCargado) {
+      window.gtag('consent', 'update', { analytics_storage: 'granted' });
+      return;
+    }
     gaCargado = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'update', { analytics_storage: 'granted' });
     window.gtag('js', new Date());
     window.gtag('config', GA_ID);
     var s = document.createElement('script');

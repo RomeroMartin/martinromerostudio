@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- ARCHIVO GENERADO: no lo edites acá. Editá src/planes.html y corré "node scripts/construir.mjs". Precios en assets/precios.json -->
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -6,14 +7,18 @@
 <title>Planes y Precios · Martin Romero Studio</title>
 <meta name="description" content="Planes de diseño y desarrollo web con precios claros: landing page, sitio institucional, catálogo, WebApps y planes mensuales. Desde La Plata para todo el país.">
 <meta name="author" content="Martin Romero Studio">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#0e1217">
 <link rel="canonical" href="https://martinromerostudio.com.ar/planes.html">
+<link rel="alternate" hreflang="es-AR" href="https://martinromerostudio.com.ar/planes.html">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://martinromerostudio.com.ar/planes.html">
 <meta property="og:title" content="Planes y Precios · Martin Romero Studio">
 <meta property="og:description" content="Planes de diseño web claros y transparentes. Landing page, sitio completo, webapps y más. La Plata, Buenos Aires.">
-<meta property="og:image" content="https://martinromerostudio.com.ar/og-image.png">
+<meta property="og:image" content="https://martinromerostudio.com.ar/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Planes y precios de diseño web de Martin Romero Studio">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_AR">
@@ -21,13 +26,38 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Planes y Precios · Martin Romero Studio">
 <meta name="twitter:description" content="Planes de diseño web claros y transparentes. La Plata, Buenos Aires.">
-<meta name="twitter:image" content="https://martinromerostudio.com.ar/og-image.png">
+<meta name="twitter:image" content="https://martinromerostudio.com.ar/og-image.jpg">
+<meta name="twitter:image:alt" content="Planes y precios de diseño web de Martin Romero Studio">
 <link rel="icon" type="image/svg+xml" href="logo/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="logo/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://martinromerostudio.com.ar/" },
+    { "@type": "ListItem", "position": 2, "name": "Planes y precios", "item": "https://martinromerostudio.com.ar/planes.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  "name": "Planes de diseño y desarrollo web",
+  "url": "https://martinromerostudio.com.ar/planes.html",
+  "itemListElement": [
+      { "@type": "Offer", "name": "Plan Presencia (landing page)", "price": "179000", "priceCurrency": "ARS", "availability": "https://schema.org/InStock", "url": "https://martinromerostudio.com.ar/planes.html" },
+      { "@type": "Offer", "name": "Plan Negocio (sitio institucional)", "price": "339000", "priceCurrency": "ARS", "availability": "https://schema.org/InStock", "url": "https://martinromerostudio.com.ar/planes.html" },
+      { "@type": "Offer", "name": "Plan Catálogo Smart (catálogo autogestionable)", "price": "549000", "priceCurrency": "ARS", "availability": "https://schema.org/InStock", "url": "https://martinromerostudio.com.ar/planes.html" },
+      { "@type": "Offer", "name": "Mantenimiento mensual", "price": "18000", "priceCurrency": "ARS", "url": "https://martinromerostudio.com.ar/planes.html" }
+  ]
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +139,18 @@ nav.scrolled{box-shadow:0 2px 12px rgba(0,0,0,0.06);}
 .nav-cta:hover{background:var(--accent)!important;color:#fff!important;}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
 .hamburger span{display:block;width:22px;height:1.5px;background:var(--ink);transition:all 0.3s;}
-@media(max-width:680px){.nav-links{display:none;}.hamburger{display:flex;}nav{padding:1rem 1.25rem;}}
+@media(max-width:680px){
+.nav-links{display:none;}
+.hamburger{display:flex;}
+nav{padding:1rem 1.25rem;}
+.nav-links.mobile-open{display:flex;flex-direction:column;position:fixed;top:60px;left:0;right:0;background:rgba(242,244,246,0.98);padding:1.5rem 2rem;border-bottom:1px solid #e0e4e9;gap:1.25rem;backdrop-filter:blur(10px);z-index:99;}
+}
+#menu-overlay.on{display:block;}
+/* ACCESIBILIDAD */
+.skip-link{position:absolute;left:1rem;top:-4rem;background:#12161c;color:#fff;padding:0.6rem 1rem;border-radius:7px;z-index:1000;font-size:0.85rem;font-weight:600;text-decoration:none;transition:top 0.2s;}
+.skip-link:focus{top:1rem;}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+main:focus{outline:none;}
 #menu-overlay{display:none;position:fixed;inset:0;z-index:98;}
 /* ── FLOTANTES ── */
 .li-float{position:fixed;bottom:5.5rem;right:2rem;z-index:200;width:46px;height:46px;border-radius:50%;background:var(--dark);border:1px solid var(--dark-line);display:flex;align-items:center;justify-content:center;text-decoration:none;opacity:0.75;transition:opacity 0.4s ease,background 0.2s,box-shadow 0.2s;box-shadow:0 2px 12px rgba(0,0,0,0.18);}
@@ -215,8 +256,8 @@ nav.scrolled{box-shadow:0 2px 12px rgba(0,0,0,0.06);}
 .addon-ideal svg{width:13px;height:13px;}
 /* ── WEBAPPS HERO CARD ── */
 .webapp-hero{background:var(--ink);border:1px solid var(--dark-line);border-radius:12px;padding:2rem;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:14px;}
-.webapp-hero-texto h3{font-size:1.5rem;font-weight:600;letter-spacing:-0.03em;color:var(--dark-ink);margin-bottom:0.4rem;}
-.webapp-hero-texto h3 .hl{color:var(--accent-light);}
+.webapp-hero-texto h2{font-size:1.5rem;font-weight:600;letter-spacing:-0.03em;color:var(--dark-ink);margin-bottom:0.4rem;}
+.webapp-hero-texto h2 .hl{color:var(--accent-light);}
 .webapp-hero-texto p{font-size:0.82rem;color:var(--dark-muted);font-weight:400;max-width:420px;line-height:1.65;}
 .webapp-precio-wrap{text-align:right;flex-shrink:0;}
 .webapp-desde-label{font-family:'Spline Sans Mono',monospace;font-size:0.64rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--dark-muted);margin-bottom:4px;}
@@ -246,22 +287,22 @@ nav.scrolled{box-shadow:0 2px 12px rgba(0,0,0,0.06);}
 .propiedad-banner-icon{width:44px;height:44px;flex-shrink:0;color:var(--accent-light);display:flex;align-items:center;justify-content:center;}
 .propiedad-banner-icon svg{width:28px;height:28px;}
 .propiedad-banner-texto{flex:1;min-width:220px;}
-.propiedad-banner-texto h4{font-size:1.2rem;font-weight:600;letter-spacing:-0.02em;color:var(--dark-ink);margin-bottom:6px;}
-.propiedad-banner-texto h4 .hl{color:var(--accent-light);}
+.propiedad-banner-texto h3{font-size:1.2rem;font-weight:600;letter-spacing:-0.02em;color:var(--dark-ink);margin-bottom:6px;}
+.propiedad-banner-texto h3 .hl{color:var(--accent-light);}
 .propiedad-banner-texto p{font-size:0.8rem;color:var(--dark-muted);font-weight:400;line-height:1.6;margin-bottom:10px;}
 .propiedad-items{display:flex;gap:0.5rem;flex-wrap:wrap;}
 .propiedad-item{font-family:'Spline Sans Mono',monospace;font-size:0.66rem;padding:3px 10px;border-radius:20px;background:rgba(127,178,232,0.14);color:var(--accent-light);font-weight:400;border:1px solid rgba(127,178,232,0.28);}
 /* ── ACLARACIONES ── */
 .acl-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.25rem;}
-.acl-card h4{display:flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:600;color:var(--ink);margin-bottom:8px;}
-.acl-card h4 svg{width:16px;height:16px;color:var(--accent);}
+.acl-card h3{display:flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:600;color:var(--ink);margin-bottom:8px;}
+.acl-card h3 svg{width:16px;height:16px;color:var(--accent);}
 .acl-card ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:5px;}
 .acl-card ul li{font-size:0.76rem;color:var(--muted);padding-left:14px;position:relative;}
 .acl-card ul li::before{content:"·";position:absolute;left:3px;color:var(--accent);}
 /* ── CTA BOTTOM ── */
 .planes-bottom-cta{margin-top:3rem;padding:2.5rem;background:var(--ink);border-radius:14px;text-align:center;}
-.planes-bottom-cta h3{font-size:1.7rem;font-weight:600;letter-spacing:-0.03em;color:var(--dark-ink);margin-bottom:0.5rem;}
-.planes-bottom-cta h3 .hl{color:var(--accent-light);}
+.planes-bottom-cta h2{font-size:1.7rem;font-weight:600;letter-spacing:-0.03em;color:var(--dark-ink);margin-bottom:0.5rem;}
+.planes-bottom-cta h2 .hl{color:var(--accent-light);}
 .planes-bottom-cta p{font-size:0.88rem;color:var(--dark-muted);font-weight:400;margin-bottom:1.5rem;}
 .cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
 .btn-wsp{display:inline-flex;align-items:center;gap:0.5rem;background:var(--accent-light);color:var(--dark);padding:0.85rem 1.75rem;border-radius:7px;font-size:0.85rem;font-weight:600;text-decoration:none;transition:all 0.25s;}
@@ -282,6 +323,7 @@ footer{background:var(--dark);color:var(--dark-ink);padding:3rem 2rem;text-align
 </style>
 </head>
 <body>
+<a href="#contenido" class="skip-link">Saltar al contenido</a>
 <!-- INSTAGRAM FLOTANTE -->
 <a href="https://www.instagram.com/martinromerostudio" target="_blank" rel="noopener" class="ig-float" id="ig-float" aria-label="Ver Instagram">
 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -321,11 +363,12 @@ footer{background:var(--dark);color:var(--dark-ink);padding:3rem 2rem;text-align
 <li><a href="index.html#contacto">Contacto</a></li>
 <li><a href="index.html#contacto" class="nav-cta">Pedí tu propuesta</a></li>
 </ul>
-<button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+<button type="button" class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
 <span></span><span></span><span></span>
 </button>
 </nav>
-<div id="menu-overlay" onclick="closeMobileMenu()"></div>
+<div id="menu-overlay"></div>
+<main id="contenido" tabindex="-1">
 <!-- HERO -->
 <div class="planes-hero">
 <div class="hero-inner">
@@ -335,16 +378,16 @@ footer{background:var(--dark);color:var(--dark-ink);padding:3rem 2rem;text-align
 </div>
 </div>
 <!-- TABS -->
-<div class="tabs-nav">
-<button class="tab-btn active" onclick="showTab('desarrollo',this)">Desarrollo web</button>
-<button class="tab-btn" onclick="showTab('mensuales',this)">Planes mensuales</button>
-<button class="tab-btn" onclick="showTab('webapps',this)">WebApps</button>
-<button class="tab-btn" onclick="showTab('adicionales',this)">Adicionales</button>
+<div class="tabs-nav" role="tablist" aria-label="Tipos de planes">
+<button type="button" class="tab-btn active" role="tab" id="btn-desarrollo" data-tab="desarrollo" aria-selected="true" aria-controls="tab-desarrollo" tabindex="0">Desarrollo web</button>
+<button type="button" class="tab-btn" role="tab" id="btn-mensuales" data-tab="mensuales" aria-selected="false" aria-controls="tab-mensuales" tabindex="-1">Planes mensuales</button>
+<button type="button" class="tab-btn" role="tab" id="btn-webapps" data-tab="webapps" aria-selected="false" aria-controls="tab-webapps" tabindex="-1">WebApps</button>
+<button type="button" class="tab-btn" role="tab" id="btn-adicionales" data-tab="adicionales" aria-selected="false" aria-controls="tab-adicionales" tabindex="-1">Adicionales</button>
 </div>
 <!-- ══════════════════════════════════════ -->
 <!-- TAB: DESARROLLO WEB -->
 <!-- ══════════════════════════════════════ -->
-<div class="seccion visible" id="tab-desarrollo">
+<div class="seccion visible" id="tab-desarrollo" role="tabpanel" aria-labelledby="btn-desarrollo" tabindex="0">
 <div class="section-label">Desarrollo web — pago único</div>
 <p class="section-desc">Sitios web claros, rápidos y pensados para generar consultas reales. Sin vueltas técnicas, sin mantenimiento complicado.</p>
 <div class="planes-grid">
@@ -421,7 +464,7 @@ footer{background:var(--dark);color:var(--dark-ink);padding:3rem 2rem;text-align
 </div>
 <!-- CTA -->
 <div class="planes-bottom-cta">
-<h3>¿Cuál es el plan <span class="hl">para vos?</span></h3>
+<h2>¿Cuál es el plan <span class="hl">para vos?</span></h2>
 <p>Contame tu negocio y arranquemos</p>
 <div class="cta-btns">
 <a href="https://wa.me/5492214358401?text=Hola%20Martin%2C%20quiero%20consultar%20por%20un%20plan%20de%20desarrollo%20web" data-plan="planes_pago_unico" target="_blank" rel="noopener" class="btn-wsp">Pedí tu propuesta por WhatsApp</a>
@@ -432,7 +475,7 @@ footer{background:var(--dark);color:var(--dark-ink);padding:3rem 2rem;text-align
 <!-- ══════════════════════════════════════ -->
 <!-- TAB: PLANES MENSUALES -->
 <!-- ══════════════════════════════════════ -->
-<div class="seccion" id="tab-mensuales">
+<div class="seccion" id="tab-mensuales" role="tabpanel" aria-labelledby="btn-mensuales" tabindex="0">
 <div class="section-label">Planes mensuales — opcionales</div>
 <p class="section-desc">No tenés que ocuparte de nada técnico. Elegís el nivel de soporte que necesitás.</p>
 <div class="mensuales-grid">
@@ -473,7 +516,7 @@ footer{background:var(--dark);color:var(--dark-ink);padding:3rem 2rem;text-align
 <p><strong>Cobro por MercadoPago</strong> · Suscripción mensual automática · Podés cancelar cuando quieras · El dominio y todos los archivos del sitio son siempre tuyos.</p>
 </div>
 <div class="planes-bottom-cta">
-<h3>¿Querés que me <span class="hl">ocupe de todo?</span></h3>
+<h2>¿Querés que me <span class="hl">ocupe de todo?</span></h2>
 <p>Sumá un plan mensual a tu proyecto y despreocupate del sitio para siempre</p>
 <div class="cta-btns">
 <a href="https://wa.me/5492214358401?text=Hola%20Martin%2C%20me%20interesa%20un%20plan%20mensual" data-plan="planes_mensuales" target="_blank" rel="noopener" class="btn-wsp">Pedí tu propuesta por WhatsApp</a>
@@ -484,12 +527,12 @@ footer{background:var(--dark);color:var(--dark-ink);padding:3rem 2rem;text-align
 <!-- ══════════════════════════════════════ -->
 <!-- TAB: WEBAPPS -->
 <!-- ══════════════════════════════════════ -->
-<div class="seccion" id="tab-webapps">
+<div class="seccion" id="tab-webapps" role="tabpanel" aria-labelledby="btn-webapps" tabindex="0">
 <div class="section-label">WebApps & Sistemas a Medida</div>
 <div class="webapp-grid">
 <div class="webapp-hero">
 <div class="webapp-hero-texto">
-<h3>Sistemas que <span class="hl">ordenan tu negocio</span></h3>
+<h2>Sistemas que <span class="hl">ordenan tu negocio</span></h2>
 <p>Aplicaciones web independientes y herramientas privadas para digitalizar y automatizar la gestión interna de tu negocio. Hechas a medida para cómo trabaja tu negocio. El sistema es tuyo, sin licencias de software de terceros, y arranca con 1 mes de chequeo y corrección de errores sin costo. Después, un plan de soporte mensual lo mantiene funcionando.</p>
 <p class="addon-texto" style="margin-top:10px;">La infraestructura arranca en su nivel gratuito. Si tu uso crece y requiere un plan pago, se factura directo a tu nombre, sin intermediarios.</p>
 </div>
@@ -573,7 +616,7 @@ footer{background:var(--dark);color:var(--dark-ink);padding:3rem 2rem;text-align
 </div>
 </div>
 <div class="planes-bottom-cta">
-<h3>¿Tenés una <span class="hl">idea en mente?</span></h3>
+<h2>¿Tenés una <span class="hl">idea en mente?</span></h2>
 <p>Contame qué proceso querés automatizar y te armo una propuesta a medida</p>
 <div class="cta-btns">
 <a href="https://wa.me/5492214358401?text=Hola%20Martin%2C%20quiero%20consultar%20por%20una%20webapp" data-plan="webapps" target="_blank" rel="noopener" class="btn-wsp">Pedí tu propuesta por WhatsApp</a>
@@ -584,7 +627,7 @@ footer{background:var(--dark);color:var(--dark-ink);padding:3rem 2rem;text-align
 <!-- ══════════════════════════════════════ -->
 <!-- TAB: ADICIONALES -->
 <!-- ══════════════════════════════════════ -->
-<div class="seccion" id="tab-adicionales">
+<div class="seccion" id="tab-adicionales" role="tabpanel" aria-labelledby="btn-adicionales" tabindex="0">
 <div class="section-label">Adicionales — personalizá tu proyecto</div>
 <p class="section-desc">Sumá lo que tu proyecto necesita. Cada adicional se cotiza sobre cualquiera de los planes de desarrollo.</p>
 <div class="adicionales-grid">
@@ -631,7 +674,7 @@ footer{background:var(--dark);color:var(--dark-ink);padding:3rem 2rem;text-align
 </div>
 </div>
 <div class="planes-bottom-cta">
-<h3>¿Querés <span class="hl">arrancar?</span></h3>
+<h2>¿Querés <span class="hl">arrancar?</span></h2>
 <p>Un mensaje y te respondo rápido con los próximos pasos</p>
 <div class="cta-btns">
 <a href="https://wa.me/5492214358401?text=Hola%20Martin%2C%20quiero%20arrancar%20con%20mi%20sitio%20web" data-plan="cta_final" target="_blank" rel="noopener" class="btn-wsp">Pedí tu propuesta por WhatsApp</a>
@@ -647,7 +690,7 @@ footer{background:var(--dark);color:var(--dark-ink);padding:3rem 2rem;text-align
 <div class="propiedad-banner" style="margin-top:0;">
 <div class="propiedad-banner-icon"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
 <div class="propiedad-banner-texto">
-<h4>El sitio es <span class="hl">100% tuyo</span></h4>
+<h3>El sitio es <span class="hl">100% tuyo</span></h3>
 <p>Sin dependencias, sin candados. Al terminar el proyecto recibís todos los accesos y archivos. Tu negocio, tu web, tu dominio.</p>
 <div class="propiedad-items">
 <span class="propiedad-item">Dominio a tu nombre</span>
@@ -659,7 +702,7 @@ footer{background:var(--dark);color:var(--dark-ink);padding:3rem 2rem;text-align
 </div>
 <div class="comunes-grid">
 <div class="acl-card">
-<h4><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Formas de pago</h4>
+<h3><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Formas de pago</h3>
 <ul>
 <li>Desarrollos y WebApps: 50% de seña al aceptar y 50% al terminar, antes de la entrega</li>
 <li>Transferencia bancaria con 10% de descuento sobre el total</li>
@@ -668,7 +711,7 @@ footer{background:var(--dark);color:var(--dark-ink);padding:3rem 2rem;text-align
 </ul>
 </div>
 <div class="acl-card">
-<h4><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="6" y1="6" x2="18" y2="18"/></svg>No incluye</h4>
+<h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="6" y1="6" x2="18" y2="18"/></svg>No incluye</h3>
 <ul>
 <li>Cobro con tarjeta integrado en vivo (e-commerce)</li>
 <li>Facturación electrónica con ARCA o sistemas contables (ERP)</li>
@@ -689,6 +732,7 @@ footer{background:var(--dark);color:var(--dark-ink);padding:3rem 2rem;text-align
 </div>
 <p class="faq-mas"><a href="index.html#preguntas">Ver todas las preguntas frecuentes</a></p>
 </section>
+</main>
 <!-- FOOTER -->
 <footer>
 <div class="footer-logo">
@@ -716,75 +760,48 @@ const nav = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
 nav.classList.toggle('scrolled', window.scrollY > 40);
 });
-// TABS
-function showTab(tab, btn) {
-document.querySelectorAll('.seccion').forEach(s => s.classList.remove('visible'));
-document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-document.getElementById('tab-' + tab).classList.add('visible');
-if (btn) {
-btn.classList.add('active');
-} else {
-document.querySelector(`.tab-btn[onclick*="'${tab}'"]`)?.classList.add('active');
+// TABS (con flechas del teclado, como pide la accesibilidad)
+const pestanas = Array.from(document.querySelectorAll('.tab-btn'));
+function activarTab(tab, opciones) {
+opciones = opciones || {};
+pestanas.forEach(b => {
+const activa = b.dataset.tab === tab;
+b.classList.toggle('active', activa);
+b.setAttribute('aria-selected', activa ? 'true' : 'false');
+b.tabIndex = activa ? 0 : -1;
+if (activa && opciones.foco) b.focus();
+});
+document.querySelectorAll('.seccion').forEach(s => s.classList.toggle('visible', s.id === 'tab-' + tab));
+if (opciones.scroll) {
+const hero = document.querySelector('.planes-hero');
+window.scrollTo({ top: hero.offsetTop + hero.offsetHeight - 70, behavior: 'smooth' });
 }
-window.scrollTo({ top: document.querySelector('.planes-hero').offsetTop + document.querySelector('.planes-hero').offsetHeight - 70, behavior: 'smooth' });
 }
+pestanas.forEach((b, i) => {
+b.addEventListener('click', () => activarTab(b.dataset.tab, { scroll: true }));
+b.addEventListener('keydown', e => {
+let n = null;
+if (e.key === 'ArrowRight') n = (i + 1) % pestanas.length;
+else if (e.key === 'ArrowLeft') n = (i - 1 + pestanas.length) % pestanas.length;
+else if (e.key === 'Home') n = 0;
+else if (e.key === 'End') n = pestanas.length - 1;
+if (n === null) return;
+e.preventDefault();
+activarTab(pestanas[n].dataset.tab, { foco: true });
+});
+});
 // ABRIR TAB POR URL (?tab=mensuales, ?tab=adicionales, etc.)
 const urlTab = new URLSearchParams(window.location.search).get('tab');
 if (urlTab && document.getElementById('tab-' + urlTab)) {
-document.querySelectorAll('.seccion').forEach(s => s.classList.remove('visible'));
-document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-document.getElementById('tab-' + urlTab).classList.add('visible');
-document.querySelector(`.tab-btn[onclick*="'${urlTab}'"]`)?.classList.add('active');
+activarTab(urlTab);
 setTimeout(() => {
 document.querySelector('.tabs-nav').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }, 100);
 }
-// HAMBURGER
-function toggleMenu() {
-const links = document.querySelector('.nav-links');
-const isOpen = links.classList.contains('mobile-open');
-if (isOpen) { closeMobileMenu(); }
-else {
-links.classList.add('mobile-open');
-links.style.display = 'flex'; links.style.flexDirection = 'column';
-links.style.position = 'fixed'; links.style.top = '60px';
-links.style.left = '0'; links.style.right = '0';
-links.style.background = 'rgba(242,244,246,0.98)';
-links.style.padding = '1.5rem 2rem';
-links.style.borderBottom = '1px solid #e0e4e9';
-links.style.gap = '1.25rem';
-links.style.backdropFilter = 'blur(10px)';
-links.style.zIndex = '99';
-document.getElementById('menu-overlay').style.display = 'block';
-document.querySelector('.hamburger').setAttribute('aria-expanded', 'true');
-}
-}
-function closeMobileMenu() {
-const links = document.querySelector('.nav-links');
-links.classList.remove('mobile-open');
-links.style.display = 'none';
-document.getElementById('menu-overlay').style.display = 'none';
-document.querySelector('.hamburger').setAttribute('aria-expanded', 'false');
-}
-document.querySelectorAll('.nav-links a').forEach(link => {
-link.addEventListener('click', () => { if (window.innerWidth <= 680) closeMobileMenu(); });
-});
 </script>
 
-<!-- Nav inteligente: si hay sesión, cambia "Iniciar sesión" por el acceso al panel -->
-<script type="module">
-  import { perfilActual } from './assets/supabase.js';
-  (async () => {
-    const link = document.getElementById('nav-login');
-    if (!link) return;
-    try {
-      const p = await perfilActual();
-      if (!p) return;
-      if (p.rol === 'admin') { link.textContent = 'Panel'; link.href = 'panel.html'; }
-      else { link.textContent = 'Panel de cliente'; link.href = 'portal.html'; }
-    } catch (e) { /* sin sesión: queda "Acceso clientes" */ }
-  })();
-</script>
+<script src="assets/nav.js" defer></script>
+<script type="module" src="assets/nav-sesion.js"></script>
 <script src="assets/analytics.js" defer></script>
 </body>
 </html>

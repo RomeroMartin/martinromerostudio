@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- ARCHIVO GENERADO: no lo edites acá. Editá src/presupuesto.html y corré "node scripts/construir.mjs". Precios en assets/precios.json -->
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -363,10 +364,14 @@
   /* ───────── Impresión / PDF ───────── */
   @page { size: A4; margin: 12mm 0; }
   @page :first { margin-top: 0; }
+  /* Aviso de borrador recuperado */
+  .borrador-aviso { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; justify-content: center; padding: .6rem 1rem; background: #fff7e0; border-bottom: 1px solid #ecd9a0; font-size: .85rem; color: #4a3b00; }
+  .borrador-aviso[hidden] { display: none; }
+  .borrador-aviso .btn { padding: .3rem .8rem; font-size: .8rem; }
   @media print {
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body { background: var(--blanco); padding: 0; }
-    .toolbar, .no-print, .svc-warn, #gate { display: none !important; }
+    .toolbar, .no-print, .svc-warn, #gate, .borrador-aviso { display: none !important; }
     .doc { border: none; border-radius: 0; max-width: none; overflow: visible; }
     .doc-head { padding: 1.6rem 16mm 1.6rem; }
     .doc-body { padding: 1.6rem 16mm 0; }
@@ -416,6 +421,12 @@
     <button class="btn" type="button" id="btn-guardar">Guardar y numerar</button>
     <button class="btn btn-primary" type="button" onclick="window.print()">Guardar como PDF</button>
   </div>
+</div>
+
+<div class="borrador-aviso no-print" id="borrador-aviso" role="status" hidden>
+  <span id="borrador-texto">Hay un borrador sin guardar.</span>
+  <button type="button" class="btn btn-primary" id="borrador-restaurar">Recuperarlo</button>
+  <button type="button" class="btn" id="borrador-descartar">Descartar</button>
 </div>
 
 <main class="doc">
@@ -742,10 +753,94 @@
     $('foot-docnum').textContent = 'MRS-0001';
     fechaHoy();
     recalcular();
+    if (window.mrsBorrador) window.mrsBorrador.borrar();
   });
 
   fechaHoy();
   recalcular();
+</script>
+
+<!-- ───────── Autoguardado de borrador (solo en este navegador) ─────────
+     Si cerrás la pestaña a mitad de un presupuesto, al volver podés recuperarlo.
+     Se guarda en el almacenamiento local del navegador, NO en Supabase.
+     Se borra solo al guardar el presupuesto, al "Limpiar" o al descartarlo. -->
+<script>
+(function () {
+  var CLAVE = 'mrs-borrador-presupuesto';
+  var CAMPOS = ['cliente-nombre', 'cliente-cuit', 'cliente-domicilio', 'cliente-email', 'cliente-tel'];
+  var porId = function (id) { return document.getElementById(id); };
+  var temporizador = null;
+  var restaurando = false;
+  var pendiente = false; // hay un borrador viejo esperando que lo recuperes o lo descartes
+
+  // Si se abre un presupuesto ya guardado (?doc=ID) no hay borrador que manejar
+  if (new URLSearchParams(location.search).get('doc')) { window.mrsBorrador = { borrar: function () {} }; return; }
+
+  function leer() { try { return JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { return null; } }
+  function borrar() { try { localStorage.removeItem(CLAVE); } catch (e) {} }
+
+  function recolectar() {
+    var d = { c: {}, s: [], cliente: (porId('sel-cliente') || {}).value || '', fecha: porId('fecha').value, t: Date.now() };
+    CAMPOS.forEach(function (id) { d.c[id] = porId(id).value; });
+    document.querySelectorAll('.svc').forEach(function (svc, i) {
+      var chk = svc.querySelector('input[type="checkbox"]');
+      var txt = svc.querySelector('input[type="text"]');
+      var pr = svc.querySelector('[data-price-for]');
+      if (!chk) return;
+      if (chk.checked || (txt && txt.value) || (pr && pr.value)) {
+        d.s.push({ i: i, on: chk.checked, txt: txt ? txt.value : '', precio: pr ? pr.value : '' });
+      }
+    });
+    return d;
+  }
+  function estaVacio(d) {
+    return !d.s.length && !d.cliente && !Object.keys(d.c).some(function (k) { return d.c[k]; });
+  }
+  function guardar() {
+    if (restaurando || pendiente) return;
+    var d = recolectar();
+    try { estaVacio(d) ? localStorage.removeItem(CLAVE) : localStorage.setItem(CLAVE, JSON.stringify(d)); } catch (e) {}
+  }
+  function programar() { clearTimeout(temporizador); temporizador = setTimeout(guardar, 600); }
+  document.addEventListener('input', programar);
+  document.addEventListener('change', programar);
+
+  function restaurar(d) {
+    restaurando = true;
+    CAMPOS.forEach(function (id) {
+      porId(id).value = d.c[id] || '';
+      porId(id).dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    var sel = porId('sel-cliente');
+    if (sel && d.cliente && sel.querySelector('option[value="' + d.cliente + '"]')) sel.value = d.cliente;
+    var svcs = document.querySelectorAll('.svc');
+    d.s.forEach(function (it) {
+      var svc = svcs[it.i]; if (!svc) return;
+      var chk = svc.querySelector('input[type="checkbox"]');
+      var txt = svc.querySelector('input[type="text"]');
+      var pr = svc.querySelector('[data-price-for]');
+      if (txt) txt.value = it.txt || '';
+      if (pr && it.precio) { pr.value = it.precio; pr.dispatchEvent(new Event('input', { bubbles: true })); }
+      if (chk) { chk.checked = !!it.on; chk.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
+    if (d.fecha) { porId('fecha').value = d.fecha; porId('fecha').dispatchEvent(new Event('input', { bubbles: true })); }
+    restaurando = false;
+    guardar();
+  }
+
+  window.mrsBorrador = { borrar: borrar };
+
+  var previo = leer();
+  if (previo && !estaVacio(previo)) {
+    var min = Math.max(1, Math.round((Date.now() - (previo.t || Date.now())) / 60000));
+    var hace = min < 60 ? min + ' min' : (min < 1440 ? Math.round(min / 60) + ' h' : Math.round(min / 1440) + ' d');
+    porId('borrador-texto').textContent = 'Encontré un borrador sin guardar de hace ' + hace + '.';
+    porId('borrador-aviso').hidden = false;
+    pendiente = true;
+    porId('borrador-restaurar').addEventListener('click', function () { pendiente = false; restaurar(previo); porId('borrador-aviso').hidden = true; });
+    porId('borrador-descartar').addEventListener('click', function () { pendiente = false; borrar(); porId('borrador-aviso').hidden = true; });
+  }
+})();
 </script>
 
 <!-- ───────── Supabase: candado de acceso + guardado numerado ───────── -->
@@ -908,6 +1003,7 @@
     $('docnum').value = num;
     $('foot-docnum').textContent = num;
     mensaje('Guardado como ' + num + ' ✓');
+    if (window.mrsBorrador) window.mrsBorrador.borrar();
   });
 
   verificarAcceso();

@@ -1,7 +1,7 @@
 name: Supabase heartbeat
 
 # Escribe una fecha en la base (funcion public.heartbeat(), ver
-# supabase/heartbeat.sql) para que Supabase (plan free) no pause el proyecto
+# supabase/migrations/002_heartbeat.sql) para que Supabase (plan free) no pause el proyecto
 # por 7 dias de inactividad.
 
 on:
@@ -9,8 +9,11 @@ on:
     - cron: '17 12 * * *' # todos los dias, 12:17 UTC
   workflow_dispatch: # permite correrlo a mano desde la pestana Actions
 
+# Permiso minimo: "actions: write" SOLO se necesita para que el workflow se
+# reactive a si mismo (GitHub desactiva los programados tras 60 dias sin actividad).
+# No puede leer ni modificar el codigo del repo.
 permissions:
-  actions: write # necesario para que el workflow se reactive a si mismo
+  actions: write
 
 jobs:
   ping:
@@ -38,6 +41,8 @@ jobs:
             exit 1
           fi
         env:
-          SUPABASE_URL: https://tbfznbtcaqnegklmofaa.supabase.co
-          # Es la misma clave publica (publishable) que ya esta en assets/supabase.js
-          SUPABASE_KEY: sb_publishable_daP8PS1NeVbSWlFyIkMA0Q_Niscvdvo
+          # Opcional: si definis las "Variables" SUPABASE_URL y SUPABASE_KEY en
+          # GitHub (Settings > Secrets and variables > Actions > Variables), se usan esas.
+          # Si no, se usan estos valores, que son PUBLICOS (los mismos de assets/supabase.js).
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://tbfznbtcaqnegklmofaa.supabase.co' }}
+          SUPABASE_KEY: ${{ vars.SUPABASE_KEY || 'sb_publishable_daP8PS1NeVbSWlFyIkMA0Q_Niscvdvo' }}
