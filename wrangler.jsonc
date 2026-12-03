@@ -5,6 +5,11 @@
   "compatibility_date": "2026-11-29",
   "assets": {
     // Se publica la carpeta del proyecto; lo que NO debe ser público está en .assetsignore
-    "directory": "."
+    "directory": ".",
+    // URLs limpias: /planes.html redirige a /planes y /index.html a /.
+    // Por eso los canonical, el sitemap y los enlaces usan siempre la versión sin ".html".
+    "html_handling": "auto-trailing-slash",
+    // Si una página no existe, se muestra 404.html con código 404 (antes salía una página vacía).
+    "not_found_handling": "404-page"
   }
 }
