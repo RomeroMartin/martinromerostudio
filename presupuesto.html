@@ -488,6 +488,79 @@
           <span><span class="svc-name">Plan Catálogo Smart</span><span class="svc-note">Todo lo del Plan Negocio, catálogo autogestionable con panel propio, carrito a WhatsApp, filtros y buscador. Carga inicial de hasta 30 artículos.</span></span>
           <span class="svc-price">$ 549.000</span>
         </label>
+        <label class="svc">
+          <input type="checkbox" data-id="combo-turnos" data-price="229000" data-exclusive="plan">
+          <span><span class="svc-name">Combo Presencia + Turnos</span><span class="svc-note">Todo el Plan Presencia con turnos online incluidos. Requiere el plan mensual Base + Funciones.</span></span>
+          <span class="svc-price">$ 229.000</span>
+        </label>
+      </div>
+
+      <div class="svc-group">
+        <div class="svc-group-head"><h3>Funciones</h3><span>Pago único · desde · se suman a cualquier plan</span></div>
+        <div class="svc" data-custom>
+          <input type="checkbox" id="chk-f-turnos" data-id="f-turnos" data-price="0" data-min="75000">
+          <span>
+            <span class="svc-name">Función Turnos online</span>
+            <input type="text" class="input-desc" placeholder="Ej: turnos para consultorio, 3 profesionales">
+            <span class="svc-input no-print"><span>$</span><input type="number" min="0" step="1000" data-price-for="chk-f-turnos" placeholder="Desde 75000"></span>
+            <span class="svc-warn" data-warn-for="chk-f-turnos">El precio publicado arranca en $ 75.000.</span>
+          </span>
+          <span class="svc-price" data-display-for="chk-f-turnos" data-base="Desde $ 75.000">Desde $ 75.000</span>
+        </div>
+        <div class="svc" data-custom>
+          <input type="checkbox" id="chk-f-cvs" data-id="f-cvs" data-price="0" data-min="59000">
+          <span>
+            <span class="svc-name">Función Trabajá con nosotros (CVs)</span>
+            <input type="text" class="input-desc" placeholder="Ej: sección de postulaciones con carga de CV">
+            <span class="svc-input no-print"><span>$</span><input type="number" min="0" step="1000" data-price-for="chk-f-cvs" placeholder="Desde 59000"></span>
+            <span class="svc-warn" data-warn-for="chk-f-cvs">El precio publicado arranca en $ 59.000.</span>
+          </span>
+          <span class="svc-price" data-display-for="chk-f-cvs" data-base="Desde $ 59.000">Desde $ 59.000</span>
+        </div>
+        <div class="svc" data-custom>
+          <input type="checkbox" id="chk-f-presupuestos" data-id="f-presupuestos" data-price="0" data-min="59000">
+          <span>
+            <span class="svc-name">Función Presupuestador en PDF</span>
+            <input type="text" class="input-desc" placeholder="Ej: presupuestador con marca y historial">
+            <span class="svc-input no-print"><span>$</span><input type="number" min="0" step="1000" data-price-for="chk-f-presupuestos" placeholder="Desde 59000"></span>
+            <span class="svc-warn" data-warn-for="chk-f-presupuestos">El precio publicado arranca en $ 59.000.</span>
+          </span>
+          <span class="svc-price" data-display-for="chk-f-presupuestos" data-base="Desde $ 59.000">Desde $ 59.000</span>
+        </div>
+        <div class="svc" data-custom>
+          <input type="checkbox" id="chk-modulo" data-id="modulo" data-price="0" data-min="45000">
+          <span>
+            <span class="svc-name">Función Calculadoras y simuladores</span>
+            <input type="text" class="input-desc" placeholder="Ej: calculadora de presupuesto, simulador de cuotas">
+            <span class="svc-input no-print"><span>$</span><input type="number" min="0" step="1000" data-price-for="chk-modulo" placeholder="Desde 45000"></span>
+            <span class="svc-warn" data-warn-for="chk-modulo">El precio publicado arranca en $ 45.000.</span>
+          </span>
+          <span class="svc-price" data-display-for="chk-modulo" data-base="Desde $ 45.000">Desde $ 45.000</span>
+        </div>
+      </div>
+
+      <div class="svc-group">
+        <div class="svc-group-head"><h3>Para empezar</h3><span>Pago único</span></div>
+        <label class="svc">
+          <input type="checkbox" data-id="revision" data-price="35000">
+          <span><span class="svc-name">Revisión de tu web</span><span class="svc-note">Videollamada de 30 minutos e informe con 10 mejoras concretas. Si contrata un plan en 30 días, se descuenta del total.</span></span>
+          <span class="svc-price">$ 35.000</span>
+        </label>
+        <div class="svc" data-custom>
+          <input type="checkbox" id="chk-rescate" data-id="rescate" data-price="0" data-min="90000">
+          <span>
+            <span class="svc-name">Rescate de web</span>
+            <input type="text" class="input-desc" placeholder="Describí la web a rescatar (ej: sitio hecho con Wix)">
+            <span class="svc-input no-print"><span>$</span><input type="number" min="0" step="1000" data-price-for="chk-rescate" placeholder="Desde 90000"></span>
+            <span class="svc-warn" data-warn-for="chk-rescate">El precio publicado arranca en $ 90.000.</span>
+          </span>
+          <span class="svc-price" data-display-for="chk-rescate" data-base="Desde $ 90.000">Desde $ 90.000</span>
+        </div>
+        <label class="svc">
+          <input type="checkbox" id="chk-linkbio" data-id="linkbio" data-price="69000">
+          <span><span class="svc-name">Link en bio profesional</span><span class="svc-note" id="nota-linkbio" data-base="Página con tu marca y botones a WhatsApp, turnos y redes. Si se contrata junto con un plan, 15% de descuento sobre el plan.">Página con tu marca y botones a WhatsApp, turnos y redes. Si se contrata junto con un plan, 15% de descuento sobre el plan.</span></span>
+          <span class="svc-price">$ 69.000</span>
+        </label>
       </div>
 
       <div class="svc-group">
@@ -522,25 +595,15 @@
           <span class="svc-price">$ 35.000</span>
         </label>
         <label class="svc">
-          <input type="checkbox" data-id="express" data-price="75000">
-          <span><span class="svc-name">Entrega express</span><span class="svc-note">Desarrollo prioritario en 48 a 72 horas.</span></span>
-          <span class="svc-price">$ 75.000</span>
+          <input type="checkbox" id="chk-express" data-id="express" data-price="75000" data-pct="0.30" data-pct-min="75000">
+          <span><span class="svc-name">Entrega express</span><span class="svc-note">Desarrollo prioritario en 48 a 72 horas. 30% del plan (mín. $75.000).</span></span>
+          <span class="svc-price" id="p-express" data-base="30% del plan · mín. $ 75.000">30% del plan · mín. $ 75.000</span>
         </label>
         <label class="svc">
           <input type="checkbox" data-id="perfil-google" data-price="65000">
           <span><span class="svc-name">Creación y optimización de Perfil de Google</span><span class="svc-note">Perfil de Google Business desde cero: categorías, horarios, descripción, fotos y estrategia de reseñas.</span></span>
           <span class="svc-price">$ 65.000</span>
         </label>
-        <div class="svc" data-custom>
-          <input type="checkbox" id="chk-modulo" data-id="modulo" data-price="0" data-min="45000">
-          <span>
-            <span class="svc-name">Sección o módulo interactivo</span>
-            <input type="text" class="input-desc" placeholder="Ej: calculadora de presupuesto, simulador de cuotas">
-            <span class="svc-input no-print"><span>$</span><input type="number" min="0" step="1000" data-price-for="chk-modulo" placeholder="Desde 45000"></span>
-            <span class="svc-warn" data-warn-for="chk-modulo">El precio publicado arranca en $ 45.000.</span>
-          </span>
-          <span class="svc-price" data-display-for="chk-modulo" data-base="Desde $ 45.000">Desde $ 45.000</span>
-        </div>
         <div class="svc" data-custom>
           <input type="checkbox" id="chk-otro" data-id="otro" data-price="0">
           <span>
@@ -559,6 +622,11 @@
           <span class="svc-price">$ 18.000 <small>/ mes</small></span>
         </label>
         <label class="svc">
+          <input type="checkbox" data-id="base-funciones" data-price="25000" data-billing="mensual" data-exclusive="mensual">
+          <span><span class="svc-name">Base + Funciones</span><span class="svc-note">Todo Mantenimiento &amp; Base, más cuidado y respaldo de los datos de las funciones y corrección de errores de las funciones. Una sola cuota. Necesario si la web tiene turnos, CVs o presupuestos con historial.</span></span>
+          <span class="svc-price">$ 25.000 <small>/ mes</small></span>
+        </label>
+        <label class="svc">
           <input type="checkbox" data-id="partner-full" data-price="38000" data-billing="mensual" data-exclusive="mensual">
           <span><span class="svc-name">Partner Digital Full</span><span class="svc-note">Todo Mantenimiento &amp; Base, hasta 4 actualizaciones de contenido por mes y atención prioritaria por WhatsApp.</span></span>
           <span class="svc-price">$ 38.000 <small>/ mes</small></span>
@@ -566,6 +634,7 @@
       </div>
 
       <div class="totals" aria-live="polite">
+        <div class="t-row small" id="row-dto-lb" hidden><span class="t-label">Descuento link en bio (15% del plan)</span><span class="t-value" id="t-dto-lb">- $ 0</span></div>
         <div class="t-row main"><span class="t-label">Total pago único</span><span class="t-value" id="t-total">$ 0</span></div>
         <div class="t-row accent"><span class="t-label">Total con transferencia (10% off)</span><span class="t-value" id="t-transf">$ 0</span></div>
         <hr class="t-sep">
@@ -673,8 +742,32 @@
   const $ = id => document.getElementById(id);
   const checks = document.querySelectorAll('.svc input[type="checkbox"]');
 
+  // Precio de los planes de desarrollo tildados (y WebApp): base del express y del descuento
+  function sumaTildados(selector) {
+    let t = 0;
+    document.querySelectorAll(selector).forEach(c => { t += Number(c.dataset.price) || 0; });
+    return t;
+  }
+  // Link en bio: 15% de descuento sobre el plan si se contrata junto con uno
+  function descuentoLinkBio() {
+    const lb = $('chk-linkbio');
+    if (!lb || !lb.checked) return 0;
+    return Math.round(sumaTildados('input[data-exclusive="plan"]:checked') * 0.15);
+  }
+  window.descuentoLinkBio = descuentoLinkBio;
+
   function recalcular() {
     let unico = 0, mensual = 0, alguno = false;
+
+    // Entrega express: 30% del subtotal de desarrollo (plan + WebApp), con mínimo.
+    // Si el presupuesto se cargó ya guardado (data-fijo), se respeta el precio con el que se emitió.
+    const exp = $('chk-express');
+    if (exp && !exp.dataset.fijo) {
+      const minimo = Number(exp.dataset.pctMin) || 0;
+      exp.dataset.price = Math.max(minimo, Math.round(sumaTildados('input[data-exclusive="plan"]:checked, #chk-webapp:checked') * Number(exp.dataset.pct)));
+    }
+    const pExp = $('p-express');
+    if (pExp) pExp.textContent = exp.checked ? fmt(Number(exp.dataset.price)) : pExp.dataset.base;
 
     checks.forEach(chk => {
       chk.closest('.svc').classList.toggle('is-on', chk.checked);
@@ -684,6 +777,13 @@
       if (chk.dataset.billing === 'mensual') mensual += precio;
       else unico += precio;
     });
+
+    const dto = descuentoLinkBio();
+    unico -= dto;
+    $('row-dto-lb').hidden = dto === 0;
+    $('t-dto-lb').textContent = '- ' + fmt(dto);
+    const nota = $('nota-linkbio');
+    if (nota) nota.textContent = nota.dataset.base + (dto > 0 ? ' Descuento aplicado: -' + fmt(dto) + '.' : '');
 
     document.querySelectorAll('.svc-group').forEach(g => {
       g.classList.toggle('has-on', !!g.querySelector('input[type="checkbox"]:checked'));
@@ -697,6 +797,9 @@
     $('row-mensual').hidden = mensual === 0;
     $('t-mensual').textContent = fmt(mensual) + ' / mes';
   }
+
+  // Si la persona toca el express, vuelve a calcularse solo (el precio fijo es solo para presupuestos guardados)
+  checks.forEach(chk => { if (chk.dataset.pct) chk.addEventListener('click', () => { delete chk.dataset.fijo; }); });
 
   // Un solo plan de desarrollo y un solo plan mensual a la vez
   checks.forEach(chk => {
@@ -746,7 +849,7 @@
   $('btn-limpiar').addEventListener('click', () => {
     if (!confirm('¿Borrar todos los datos del documento?')) return;
     document.querySelectorAll('input:not([type="checkbox"]):not([type="date"])').forEach(i => i.value = '');
-    checks.forEach(c => { c.checked = false; if (c.closest('[data-custom]')) c.dataset.price = 0; });
+    checks.forEach(c => { c.checked = false; delete c.dataset.fijo; if (c.closest('[data-custom]')) c.dataset.price = 0; });
     document.querySelectorAll('[data-display-for]').forEach(d => d.textContent = d.dataset.base);
     document.querySelectorAll('.svc-warn').forEach(w => w.classList.remove('show'));
     $('sig-cliente').textContent = '';
@@ -932,6 +1035,7 @@
       } else {
         // Respetar el precio con el que se guardó, aunque hoy la lista haya cambiado
         if (item.precio != null) chk.dataset.price = item.precio;
+        if (chk.dataset.pct) chk.dataset.fijo = '1';   // express: conservar el monto con el que se emitió
         chk.checked = true;
         chk.dispatchEvent(new Event('change'));
       }
@@ -963,6 +1067,11 @@
       items.push({ id: chk.dataset.id || null, nombre, desc, precio, billing });
       if (billing === 'mensual') mensual += precio; else unico += precio;
     });
+    const dto = window.descuentoLinkBio ? window.descuentoLinkBio() : 0;
+    if (dto > 0) {
+      items.push({ id: 'dto-linkbio', nombre: 'Descuento link en bio (15% del plan)', desc: '', precio: -dto, billing: 'unico' });
+      unico -= dto;
+    }
     return { items, unico, mensual };
   }
 

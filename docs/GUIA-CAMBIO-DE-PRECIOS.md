@@ -28,12 +28,20 @@ Ya no hay que buscar montos en 3 páginas.
 | `dominio` | Gestión de dominio | $22.000 |
 | `bilingue` | Sitio bilingüe | $85.000 |
 | `seccion` | Sección extra | $35.000 |
-| `express` | Entrega express | $75.000 |
+| `express` | Entrega express: **mínimo** (el express cuesta 30% del plan, con este mínimo) | $75.000 |
 | `google` | Perfil de Google Business | $65.000 |
-| `modulo` | Módulo interactivo (desde) | $45.000 |
+| `modulo` | Función "Calculadoras y simuladores" (desde) | $45.000 |
 | `mantenimiento` | Mantenimiento & Base (por mes) | $18.000 |
 | `partner` | Partner Digital Full (por mes) | $38.000 |
 | `soporte` | Plan Soporte WebApp (por mes) | $44.000 |
+| `combo_turnos` | Combo Presencia + Turnos (pago único) | $229.000 |
+| `f_turnos` | Función Turnos online (desde) | $75.000 |
+| `f_cvs` | Función Trabajá con nosotros / CVs (desde) | $59.000 |
+| `f_presupuestos` | Función Presupuestador en PDF (desde) | $59.000 |
+| `base_funciones` | Plan mensual Base + Funciones (por mes) | $25.000 |
+| `revision` | Revisión de tu web | $35.000 |
+| `rescate` | Rescate de web (desde) | $90.000 |
+| `linkbio` | Link en bio profesional | $69.000 |
 
 (Si cambiás un valor, actualizá también la columna "Valor actual" de esta tabla.)
 
@@ -47,11 +55,19 @@ Ya no hay que buscar montos en 3 páginas.
    | `{{precio:logo}}` | `$60.000` |
    | `{{precio_sp:logo}}` | `$ 60.000` (con espacio, como en el presupuestador) |
    | `{{num:logo}}` | `60000` (para `data-price`, `placeholder`, datos para Google, etc.) |
+   | `{{suma:presencia+f_turnos}}` | `$254.000` (suma de varios precios, para el "por separado" del combo) |
 
 3. Corré `node scripts/construir.mjs`.
 
 > Importante: **editá siempre los archivos de `src/`**, no los de la raíz. `index.html`, `planes.html` y
 > `presupuesto.html` se regeneran y tienen un aviso arriba que lo recuerda.
+
+## Cosas que dependen de más de un precio
+
+- **Entrega express:** cuesta **30% del plan, con un mínimo** (`express` en `precios.json`). El 30% está escrito en los textos
+  de `src/planes.html`, `src/index.html` (preguntas frecuentes) y en la cuenta de `src/presupuesto.html` (`data-pct="0.30"`).
+- **Combo Presencia + Turnos:** el "por separado" se calcula solo con `{{suma:presencia+f_turnos}}`.
+- **Link en bio:** 15% de descuento si en 6 meses pasa a un plan (texto en `planes` y cuenta en `presupuesto`).
 
 ## Qué NO cambia solo (revisá a mano)
 

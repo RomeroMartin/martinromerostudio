@@ -13,6 +13,14 @@
     "modulo":         45000,
     "mantenimiento":  18000,
     "partner":        38000,
-    "soporte":        44000
+    "soporte":        44000,
+    "combo_turnos":  229000,
+    "f_turnos":       75000,
+    "f_cvs":          59000,
+    "f_presupuestos": 59000,
+    "base_funciones": 25000,
+    "revision":       35000,
+    "rescate":        90000,
+    "linkbio":        69000
   }
 }

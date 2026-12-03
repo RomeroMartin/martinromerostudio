@@ -30,8 +30,12 @@ let errores = 0;
 for (const pagina of PAGINAS) {
   const origen = fs.readFileSync(path.join(raiz, 'src', pagina), 'utf8');
   const sinUsar = [];
-  let html = origen.replace(/\{\{(precio|precio_sp|num):([a-z_]+)\}\}/g, (m, tipo, id) => {
-    const valor = precios[id];
+  let html = origen.replace(/\{\{(precio|precio_sp|num|suma):([a-z_+]+)\}\}/g, (m, tipo, id) => {
+    const partes = id.split('+');
+    if (tipo === 'suma' && partes.every(k => typeof precios[k] === 'number')) {
+      return '$' + miles(partes.reduce((t, k) => t + precios[k], 0));
+    }
+    const valor = tipo === 'suma' ? undefined : precios[id];
     if (typeof valor !== 'number') { sinUsar.push(m); return m; }
     if (tipo === 'precio') return '$' + miles(valor);
     if (tipo === 'precio_sp') return '$ ' + miles(valor);
