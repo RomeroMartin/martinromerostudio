@@ -50,4 +50,6 @@ Se necesita [Node.js](https://nodejs.org) 18 o superior solo para correr el scri
 ## Mantenimiento periódico
 
 - Actualizar `<lastmod>` en `sitemap.xml` cuando cambien las páginas públicas.
+- URLs: Cloudflare sirve las páginas sin ".html" (`/planes`, no `/planes.html`). En canonical, sitemap y enlaces usá siempre esa forma.
+- Para probar el sitio en tu compu con las mismas reglas que en internet: `npx wrangler dev`.
 - Revisar de vez en cuando la versión fija de `@supabase/supabase-js` en `assets/supabase.js`.
